@@ -30,7 +30,7 @@ define(['N/record', 'N/search'],
          * @since 2015.2
          */
         const beforeSubmit = (scriptContext) => {
-            if (scriptContext.type !== scriptContext.UserEventType.CREATE &&
+            if (scriptContext.type !== scriptContext.UserEventType.CREATE && /* Porque es "&" y no "||"? si es "&" tendria que a fuerzas cumplir los 2 parametros */
                 scriptContext.type !== scriptContext.UserEventType.EDIT) {
                 return;
             }
@@ -71,6 +71,22 @@ define(['N/record', 'N/search'],
                 fieldId: 'subsidiary',
                 value: subsidiary
             });
+
+            recInventoryAdjustment.setValue({
+                fieldId: 'location',
+                value: location
+            });
+
+            recInventoryAdjustment.setValue({
+                fieldId: 'department',
+                value: departament
+            });
+
+            recInventoryAdjustment.setValue({
+                fieldId: 'class',
+                value: class_id
+            });
+            
         }
 
         /**
