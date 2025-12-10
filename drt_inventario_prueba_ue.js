@@ -67,26 +67,29 @@ define(['N/record', 'N/search'],
                 isDynamic: true
             });
 
-            recInventoryAdjustment.setValue({
-                fieldId: 'subsidiary',
-                value: subsidiary
+            recInventoryAdjustment.setValue({fieldId: 'subsidiary',value: subsidiary});
+            recInventoryAdjustment.setValue({fieldId: 'custbody_atlas_inv_adj_reason',value: motivos});
+            recInventoryAdjustment.setValue({fieldId: 'custbody_nie_ot_origen_chep',value: ot_origen});
+            recInventoryAdjustment.setValue({fieldId: 'account',value: account});
+            recInventoryAdjustment.setValue({fieldId: 'trandate',value: fecha});
+            recInventoryAdjustment.setValue({fieldId: 'adjlocation',value: location});
+            recInventoryAdjustment.setValue({fieldId: 'department',value: departament});
+            recInventoryAdjustment.setValue({fieldId: 'class',value: class_id});
+
+            lines.forEach(line => {
+                recInventoryAdjustment.selectNewLine({sublistId: 'inventory'});
+                recInventoryAdjustment.setCurrentSublistValue({sublistId: 'inventory', fieldId: 'item', value: line.item});
+                recInventoryAdjustment.setCurrentSublistValue({sublistId: 'inventory', fieldId: 'adjustqtyby', value: line.quantity});
+                recInventoryAdjustment.setCurrentSublistValue({sublistId: 'inventory', fieldId: 'units', value: line.unit});
+                recInventoryAdjustment.setCurrentSublistValue({sublistId: 'inventory', fieldId: 'location', value: line.location});
+                recInventoryAdjustment.setCurrentSublistValue({sublistId: 'inventory', fieldId: 'department', value: line.department});
+                recInventoryAdjustment.setCurrentSublistValue({sublistId: 'inventory', fieldId: 'class', value: line.class});
+                recInventoryAdjustment.setCurrentSublistValue({sublistId: 'inventory', fieldId: 'custcol_ov_related', value: line.ov_related});
+                recInventoryAdjustment.commitLine({sublistId: 'inventory'});
             });
 
-            recInventoryAdjustment.setValue({
-                fieldId: 'location',
-                value: location
-            });
-
-            recInventoryAdjustment.setValue({
-                fieldId: 'department',
-                value: departament
-            });
-
-            recInventoryAdjustment.setValue({
-                fieldId: 'class',
-                value: class_id
-            });
-            
+            const recId = recInventoryAdjustment.save();
+            log.debug('Inventory Adjustment Created', 'Record ID: ' + recId);
         }
 
         /**
@@ -101,6 +104,6 @@ define(['N/record', 'N/search'],
 
         }
 
-        return {beforeLoad, beforeSubmit, afterSubmit}
+        return {beforeSubmit};
 
     });
